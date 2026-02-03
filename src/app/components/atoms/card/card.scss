@@ -1,0 +1,47 @@
+.a-card {
+  width: 56px;
+  height: 86px;
+  border-radius: 14px;
+
+  border: 2px solid rgba(170, 120, 255, 0.7);
+  background: rgba(20, 10, 35, 0.35);
+
+  display: grid;
+  place-items: center;
+
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease;
+
+  &__value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: rgba(245, 240, 255, 0.95);
+    user-select: none;
+  }
+
+  &:hover:not(.a-card--disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(120, 40, 255, 0.18);
+    border-color: rgba(190, 145, 255, 0.95);
+  }
+
+  &--selected {
+    transform: translateY(-4px);
+    border-color: rgba(220, 190, 255, 0.98);
+    box-shadow:
+      0 12px 34px rgba(140, 60, 255, 0.26),
+      0 0 0 6px rgba(170, 120, 255, 0.12);
+    background: rgba(30, 12, 55, 0.45);
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+    box-shadow: none;
+  }
+}

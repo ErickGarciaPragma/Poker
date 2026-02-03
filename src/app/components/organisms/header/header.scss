@@ -1,0 +1,21 @@
+.o-header {
+  height: 80px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.o-header__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.o-header__text {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}

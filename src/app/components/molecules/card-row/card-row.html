@@ -1,0 +1,14 @@
+<section class="m-card-row">
+  <h2 class="m-card-row__title">{{ title }}</h2>
+
+  <div class="m-card-row__list" role="list">
+    @for (c of cards; track trackCard($index, c)) {
+      <app-card
+        [value]="c"
+        [disabled]="disabled"
+        [state]="isSelected(c) ? 'selected' : 'unselected'"
+        (cardClick)="onPick(c)"
+      />
+    }
+  </div>
+</section>

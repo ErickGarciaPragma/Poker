@@ -1,0 +1,17 @@
+.a-button {
+  padding: 10px 20px;
+  background-color: #fff;
+  color: #340072;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  font-weight: 700;
+
+  &--disabled {
+    background-color: rgba(157, 157, 161, 0.3);
+    color: #665;
+    cursor: not-allowed;
+  }
+}

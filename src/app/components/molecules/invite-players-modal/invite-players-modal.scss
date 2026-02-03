@@ -1,0 +1,71 @@
+.m-invite-players-modal__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.m-invite-players-modal__content {
+  padding: 22px;
+}
+
+.m-invite-players-modal__box {
+  border-radius: 18px;
+  padding: 28px 22px;
+  border: 1px solid rgba(160, 100, 255, 0.55);
+  background: rgba(26, 10, 46, 0.35);
+}
+
+.m-invite-players-modal__input {
+  width: -webkit-fill-available;
+  height: 54px;
+  border-radius: 999px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(160, 100, 255, 0.65);
+  background: rgba(10, 4, 18, 0.25);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 18px;
+  outline: none;
+
+  box-shadow:
+    0 0 18px rgba(152, 94, 255, 0.14),
+    inset 0 0 18px rgba(152, 94, 255, 0.08);
+}
+
+.m-invite-players-modal__input::selection {
+  background: rgba(214, 202, 255, 0.35);
+}
+
+.m-invite-players-modal__actions {
+  display: grid;
+  place-items: center;
+  margin-top: 26px;
+}
+
+:host ::ng-deep .m-modal__panel {
+  width: min(980px, 92vw);
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 100, 255, 0.55);
+  background: rgba(19, 6, 34, 0.88);
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(152, 94, 255, 0.18);
+}
+
+:host ::ng-deep .m-modal__header {
+  padding: 18px 22px;
+  background: rgba(122, 64, 224, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+:host ::ng-deep .m-modal__close {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0.95;
+}
+
+:host ::ng-deep .m-modal__body {
+  padding: 0;
+}

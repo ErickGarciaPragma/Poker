@@ -1,0 +1,16 @@
+<label class="a-radio">
+  <span class="a-radio__label">
+    {{ label }}
+  </span>
+  <input
+    class="a-radio__input"
+    type="radio"
+    [name]="name"
+    [value]="value"
+    [checked]="isChecked"
+    (change)="handleChange()"
+    [disabled]="disabled"
+  />
+
+  <span class="a-radio__control" aria-hidden="true"></span>
+</label>

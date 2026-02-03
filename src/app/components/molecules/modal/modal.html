@@ -1,0 +1,23 @@
+@if (open) {
+  <div class="m-modal__overlay" role="dialog" aria-modal="true" (click)="onBackdropClick()">
+    <div class="m-modal__panel" (click)="stop($event)">
+      <div class="m-modal__header">
+        <ng-content select="[modal-title]"></ng-content>
+
+        <button type="button" class="m-modal__close" aria-label="Cerrar" (click)="close()">
+          ✕
+        </button>
+      </div>
+
+      <div class="m-modal__body">
+        <ng-content></ng-content>
+      </div>
+
+      @if (el.nativeElement.querySelector('[modal-footer]')) {
+        <div class="m-modal__footer">
+          <ng-content select="[modal-footer]"></ng-content>
+        </div>
+      }
+    </div>
+  </div>
+}

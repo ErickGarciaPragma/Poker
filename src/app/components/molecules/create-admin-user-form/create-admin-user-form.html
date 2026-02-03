@@ -1,0 +1,30 @@
+<app-modal [(open)]="isCreateAdminOpen" class="m-create-admin-user-form">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2 modal-title></h2>
+
+    <app-input id="adminName" label="Tu nombre" formControlName="adminName"></app-input>
+
+    <div class="m-create-admin-user-form__radio-buttons">
+      <app-radio-button
+        name="adminRole"
+        value="Jugador"
+        label="Jugador"
+        formControlName="adminRole"
+      ></app-radio-button>
+
+      <app-radio-button
+        name="adminRole"
+        value="Espectador"
+        label="Espectador"
+        formControlName="adminRole"
+      ></app-radio-button>
+    </div>
+    <div class="m-create-admin-user-form__continue-button">
+      <app-button
+        class="m-create-admin-user-form__submit"
+        label="Continuar"
+        type="submit"
+      ></app-button>
+    </div>
+  </form>
+</app-modal>

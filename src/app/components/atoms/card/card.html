@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="a-card"
+  [class.a-card--selected]="state === 'selected'"
+  [class.a-card--disabled]="disabled"
+  (click)="onClick()"
+>
+  <span class="a-card__value">{{ value }}</span>
+</button>

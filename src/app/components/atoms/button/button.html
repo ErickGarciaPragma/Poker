@@ -1,0 +1,9 @@
+<button
+  class="a-button"
+  [attr.type]="type"
+  [disabled]="disabled"
+  [class.a-button--disabled]="disabled"
+  (click)="type === 'submit' ? null : handleClick()"
+>
+  {{ label }}
+</button>

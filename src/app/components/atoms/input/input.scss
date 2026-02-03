@@ -1,0 +1,20 @@
+.a-input__label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.a-input__control {
+  width: -webkit-fill-available;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+
+.a-input__control:disabled {
+  opacity: 0.6;
+}

@@ -1,0 +1,158 @@
+<!-- ROOM -->
+<section class="p-room" [hidden]="!(room$ | async)">
+  <div class="p-room__content">
+    <header class="p-room__header">
+      <h1 class="p-room__title">{{ (room$ | async)?.name }}</h1>
+      <p class="p-room__subtitle">Room ID: {{ (room$ | async)?.id }}</p>
+    </header>
+
+    <div class="p-room__table-area">
+      <!-- Mesa -->
+      <div class="m-table">
+        <div class="m-table__outer"></div>
+        <div class="m-table__inner"></div>
+      </div>
+
+      <div class="m-seats">
+        <!-- Admin actions -->
+        <div class="m-seats__admin-actions">
+          <app-button
+            [hidden]="!(isAdmin$ | async) || (isRevealed$ | async)"
+            (click)="roomStore.revealCards()"
+            label="Revelar cartas"
+          >
+          </app-button>
+
+          <app-button
+            [hidden]="!(isAdmin$ | async) || !(isRevealed$ | async)"
+            (click)="roomStore.resetVotingRound()"
+            label="Nueva votación"
+          >
+          </app-button>
+        </div>
+
+        <div>
+          <!-- TOP -->
+          <div class="m-seat m-seat--top-left">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[0]?.member">
+              {{
+                renderCard((seats$ | async)?.[0]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[0]?.label }}</div>
+          </div>
+
+          <div class="m-seat m-seat--top-center">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[1]?.member">
+              {{
+                renderCard((seats$ | async)?.[1]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[1]?.label }}</div>
+          </div>
+
+          <div class="m-seat m-seat--top-right">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[2]?.member">
+              {{
+                renderCard((seats$ | async)?.[2]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[2]?.label }}</div>
+          </div>
+
+          <!-- LEFT / RIGHT -->
+          <div class="m-seat m-seat--left">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[3]?.member">
+              {{
+                renderCard((seats$ | async)?.[3]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[3]?.label }}</div>
+          </div>
+
+          <div class="m-seat m-seat--right">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[4]?.member">
+              {{
+                renderCard((seats$ | async)?.[4]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[4]?.label }}</div>
+          </div>
+
+          <!-- BOTTOM -->
+          <div class="m-seat m-seat--bottom-left">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[5]?.member">
+              {{
+                renderCard((seats$ | async)?.[5]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[5]?.label }}</div>
+          </div>
+
+          <div class="m-seat m-seat--bottom-center">
+            <div class="m-seat__badge" [hidden]="!(seats$ | async)?.[6]?.isCurrentUser">
+              {{ (seats$ | async)?.[6]?.initials }}
+            </div>
+
+            <div
+              class="m-seat__card"
+              [hidden]="!(seats$ | async)?.[6]?.member || (seats$ | async)?.[6]?.isCurrentUser"
+            >
+              {{
+                renderCard((seats$ | async)?.[6]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+
+            <div class="m-seat__name">{{ (seats$ | async)?.[6]?.label }}</div>
+          </div>
+
+          <div class="m-seat m-seat--bottom-right">
+            <div class="m-seat__card" [hidden]="!(seats$ | async)?.[7]?.member">
+              {{
+                renderCard((seats$ | async)?.[7]?.selection ?? null, (isRevealed$ | async) ?? false)
+              }}
+            </div>
+            <div class="m-seat__name">{{ (seats$ | async)?.[7]?.label }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="p-room__card-row" (click)="$event.stopPropagation()">
+  <app-card-row
+    [hidden]="isRevealed$ | async"
+    [cards]="[0, 1, 3, 5, 8, 13, 21, 34, 55, 89, '?', '☕']"
+    [(selectedValue)]="pickedCard"
+    (selectedValueChange)="onPickedCardChange($event)"
+  ></app-card-row>
+</div>
+
+@if (isRevealed$ | async) {
+  <section class="m-voting-summary">
+    <div class="m-voting-summary__left">
+      <div class="m-voting-summary__votes">
+        <div class="m-voting-summary__vote" *ngFor="let c of (voteCounts$ | async) ?? []">
+          <app-card class="m-voting-summary__vote-card" [value]="c.value"></app-card>
+
+          <div class="m-voting-summary__vote-count">
+            {{ c.count }} {{ c.count === 1 ? 'Voto' : 'Votos' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-voting-summary__right">
+      <div class="m-voting-summary__avg-label">Promedio:</div>
+      <div class="m-voting-summary__avg-value">
+        {{ formatAvg(average$ | async) }}
+      </div>
+    </div>
+  </section>
+}
+
+<section class="p-room-empty" [hidden]="room$ | async">
+  <p [hidden]="(error$ | async) !== 'ROOM_NOT_FOUND'">Esta sala no existe.</p>
+  <p [hidden]="(error$ | async) !== 'ROOM_EXPIRED'">Esta sala expiró.</p>
+</section>

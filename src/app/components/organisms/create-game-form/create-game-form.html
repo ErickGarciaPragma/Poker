@@ -1,0 +1,40 @@
+<form class="create-game-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <app-input
+    id="gameName"
+    label="Nombra la partida"
+    placeholder="Ej: Sprint 32"
+    formControlName="name"
+  ></app-input>
+
+  @if (name.invalid && name.touched) {
+    <p class="create-game-form__error">
+      @if (name.errors?.['required']) {
+        El nombre es obligatorio.
+      }
+      @if (name.errors?.['minlength']) {
+        El nombre debe tener al menos 5 caracteres.
+      }
+      @if (name.errors?.['maxlength']) {
+        El nombre no puede tener más de 20 caracteres.
+      }
+      @if (name.errors?.['pattern']) {
+        El nombre solo puede tener letras, hasta 3 números y ningún carácter especial.
+      }
+    </p>
+  }
+
+  <app-button
+    class="create-game-form__submit"
+    label="Crear partida"
+    type="submit"
+    [disabled]="form.invalid"
+  />
+
+  @if (roomId()) {
+    <app-create-admin-user-form
+      [isCreateAdminOpen]="isCreateAdminOpen()"
+      (isCreateAdminOpenChange)="onCloseAdminModal()"
+      [roomId]="roomId()!"
+    ></app-create-admin-user-form>
+  }
+</form>

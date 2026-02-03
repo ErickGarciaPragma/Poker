@@ -1,0 +1,28 @@
+<app-modal
+  class="m-invite-players-modal"
+  [open]="open"
+  (openChange)="openChange.emit($event)"
+  (closed)="copied.set(false)"
+>
+  <h2 modal-title class="m-invite-players-modal__title">Invitar jugadores</h2>
+
+  <div class="m-invite-players-modal__content">
+    <div class="m-invite-players-modal__box">
+      <input
+        class="m-invite-players-modal__input"
+        type="text"
+        [value]="resolvedUrl"
+        readonly
+        (click)="onInputClick($event)"
+      />
+
+      <div class="m-invite-players-modal__actions">
+        <app-button
+          class="m-invite-players-modal__button"
+          [label]="copied() ? 'Copiado ✓' : 'Copiar link'"
+          (click)="copyLink()"
+        ></app-button>
+      </div>
+    </div>
+  </div>
+</app-modal>

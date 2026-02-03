@@ -1,0 +1,76 @@
+.a-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__control {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #a855f7;
+    display: grid;
+    place-items: center;
+    transition:
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.6);
+      transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+      background: radial-gradient(circle at 30% 30%, #e9d5ff, #7c3aed);
+    }
+  }
+
+  &__label {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  &__input:checked + &__control {
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+
+    &::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  &__input:focus-visible + &__control {
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.35);
+  }
+
+  &__input:disabled + &__control {
+    opacity: 0.55;
+  }
+
+  &__input:disabled ~ &__label {
+    opacity: 0.65;
+  }
+
+  &__input:disabled ~ &__label,
+  &__input:disabled + &__control,
+  &__input:disabled ~ &__control {
+    cursor: not-allowed;
+  }
+
+  &__input:disabled ~ &__label,
+  &__input:disabled + &__control {
+    cursor: not-allowed;
+  }
+}

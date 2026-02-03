@@ -1,0 +1,22 @@
+.m-card-row {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+
+  &__title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: rgba(245, 240, 255, 0.96);
+  }
+
+  &__list {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-bottom: 56px;
+  }
+}
